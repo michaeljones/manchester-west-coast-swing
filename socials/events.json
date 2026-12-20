@@ -1,0 +1,144 @@
+[
+  {
+    "date": "2027-01-16",
+    "type": "freestyle",
+    "organiser": "West Coast Swing Sheffield",
+    "location": "Sheffield",
+    "teachers": [
+      "James Barlett"
+    ],
+    "class_hours": 1,
+    "social": false
+  },
+  {
+    "date": "2027-01-30",
+    "type": "bootcamp",
+    "organiser": "Swing Renegades",
+    "location": "Leeds",
+    "social": false
+  },
+  {
+    "date": "2027-03-20",
+    "type": "workshop",
+    "organiser": "West Coast Swing Sheffield",
+    "location": "Sheffield",
+    "teachers": [
+      "Coleen Man"
+    ],
+    "class_hours": 3,
+    "social": true
+  },
+  {
+    "date": "2027-04-10",
+    "type": "progressive",
+    "organiser": "Swing Renegades",
+    "location": "Leeds",
+    "social": true
+  },
+  {
+    "date": "2027-04-17",
+    "type": "freestyle",
+    "organiser": "West Coast Swing Sheffield",
+    "location": "Sheffield",
+    "teachers": [
+      "Natasha Holmes",
+      "Andy Holmes"
+    ],
+    "class_hours": 1,
+    "social": false
+  },
+  {
+    "date": "2027-05-08",
+    "type": "bootcamp",
+    "organiser": "Swing Renegades",
+    "location": "Leeds",
+    "social": false
+  },
+  {
+    "date": "2027-05-15",
+    "type": "workshop",
+    "organiser": "West Coast Swing Sheffield",
+    "location": "Sheffield",
+    "teachers": [
+      "Ekow",
+      "Tash"
+    ],
+    "social": true
+  },
+  {
+    "date": "2027-06-19",
+    "type": "freestyle",
+    "organiser": "West Coast Swing Sheffield",
+    "location": "Sheffield",
+    "teachers": [
+      "Gina",
+      "Ash"
+    ],
+    "class_hours": 1,
+    "social": false
+  },
+  {
+    "date": "2027-06-26",
+    "type": "progressive",
+    "organiser": "Swing Renegades",
+    "location": "Leeds",
+    "social": true
+  },
+  {
+    "date": "2027-07-24",
+    "type": "bootcamp",
+    "organiser": "Swing Renegades",
+    "location": "Leeds",
+    "social": false
+  },
+  {
+    "date": "2027-09-11",
+    "type": "progressive",
+    "organiser": "Swing Renegades",
+    "location": "Leeds",
+    "social": true
+  },
+  {
+    "date": "2027-09-18",
+    "type": "workshop",
+    "organiser": "West Coast Swing Sheffield",
+    "location": "Sheffield",
+    "teachers": [
+      "Orhiane Dang"
+    ],
+    "class_hours": 3,
+    "social": true
+  },
+  {
+    "date": "2027-10-16",
+    "type": "freestyle",
+    "organiser": "West Coast Swing Sheffield",
+    "location": "Sheffield",
+    "teachers": [
+      "Dawn Gennery"
+    ],
+    "class_hours": 1,
+    "social": false
+  },
+  {
+    "date": "2027-10-16",
+    "type": "bootcamp",
+    "organiser": "Swing Renegades",
+    "location": "Leeds",
+    "social": false
+  },
+  {
+    "date": "2027-11-19",
+    "end_date": "2027-11-21",
+    "type": "intensive",
+    "organiser": "West Coast Swing Sheffield",
+    "location": "Sheffield",
+    "teachers": [
+      "Fran Vidal",
+      "Ellen Damcombe"
+    ],
+    "class_hours": 7,
+    "social": true,
+    "social_hours": 9
+  }
+]

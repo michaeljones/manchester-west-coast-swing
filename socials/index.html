@@ -235,6 +235,16 @@
     </div>
 
     <div class="section standard">
+      <h2>Our WhatsApp Upcoming Events</h2>
+
+      <p>Events in the region over the next 6 weeks. Post at the start of each month.</p>
+
+      <button id="copy-upcoming-events">Copy</button>
+
+      <p id="upcoming-events" style="white-space: pre-wrap"></p>
+    </div>
+
+    <div class="section standard">
       <h2>Our Facebook Group</h2>
       <div id="facebook-reminders"></div>
 
@@ -372,6 +382,95 @@ Instagram: https://www.instagram.com/manchesterwestcoastswing
     if (eventThisFriday) {
       document.getElementById('event-this-friday').textContent = eventThisFriday.name;
     }
+
+    // Upcoming events in the region over the next 6 weeks, as WhatsApp text
+    const eventLabels = {
+      freestyle: "Freestyle class",
+      workshop: "Workshop",
+      intensive: "Intensive weekend",
+      progressive: "Progressive Workshops and Socials",
+      bootcamp: "Beginner Bootcamp",
+    };
+
+    function hours(count) {
+      return `${count} ${count === 1 ? "hour" : "hours"}`;
+    }
+
+    function formatEventDates(start, end) {
+      if (!end || dateFns.isSameDay(start, end)) {
+        return dateFns.format(start, "iiii do MMMM");
+      }
+      let startFormat = dateFns.isSameMonth(start, end) ? "iiii do" : "iiii do MMMM";
+      return `${dateFns.format(start, startFormat)} to ${dateFns.format(end, "iiii do MMMM")}`;
+    }
+
+    function describeEvent(event) {
+      let text = eventLabels[event.type] ?? event.type;
+      if (event.teachers?.length) {
+        text += ` with ${event.teachers.join(" & ")}`;
+      }
+
+      let extras = [];
+      if (event.type === "intensive") {
+        if (event.class_hours) extras.push(`${hours(event.class_hours)} of classes`);
+        if (event.social_hours) extras.push(`${hours(event.social_hours)} of social dancing`);
+      } else {
+        if (event.class_hours) extras.push(hours(event.class_hours));
+        // The progressive events already say "and Socials" in their name
+        if (event.social && event.type !== "progressive") extras.push("plus evening social");
+      }
+      if (extras.length) {
+        text += ` (${extras.join(", ")})`;
+      }
+      return text;
+    }
+
+    function showUpcomingEvents(regionalEvents) {
+      const sixWeeksFromNow = dateFns.endOfDay(dateFns.addWeeks(now, 6));
+      const startOfToday = dateFns.startOfDay(now);
+
+      let nextEvents = regionalEvents
+        .map(event => ({
+          ...event,
+          start: dateFns.parseISO(event.date),
+          end: dateFns.parseISO(event.end_date ?? event.date),
+        }))
+        .filter(event => event.end >= startOfToday && event.start <= sixWeeksFromNow)
+        .sort((a, b) => a.start - b.start);
+
+      let lines = ["*Upcoming West Coast Swing events nearby*", ""];
+      if (nextEvents.length === 0) {
+        lines.push("Nothing in the next six weeks.");
+      }
+      for (let event of nextEvents) {
+        lines.push(`*${formatEventDates(event.start, event.end)}* - ${event.location}`);
+        lines.push(describeEvent(event));
+        lines.push(`_${event.organiser}_`);
+        if (event.notes) {
+          lines.push(event.notes);
+        }
+        lines.push("");
+      }
+      let text = lines.join("\n").trim();
+
+      document.getElementById('upcoming-events').textContent = text;
+      document.getElementById('copy-upcoming-events').addEventListener('click', event => {
+        navigator.clipboard.writeText(text);
+        event.target.textContent = "Copied";
+      });
+    }
+
+    // events.json is generated from events.yml by `just events`
+    fetch("./events.json", { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+        return response.json();
+      })
+      .then(showUpcomingEvents)
+      .catch(error => {
+        document.getElementById('upcoming-events').textContent =
+          `Couldn't load events.json (${error.message}). Run \`just events\` and view the page through \`just serve\`.`;
+      });
   </script>
 
 </body>
