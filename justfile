@@ -1,9 +1,9 @@
 serve:
     python3 -m http.server
 
-# Copy events.yml into the socials page
+# Convert events.yml into site/socials/events.json
 events:
-    uv run inject_events.py
+    uv run build_events.py
 
 deploy: events
     npx gh-pages -d site

@@ -322,154 +322,6 @@ Instagram: https://www.instagram.com/manchesterwestcoastswing
 
   </main>
 
-  <!-- Generated from events.yml by `uv run inject_events.py`. Don't edit by hand. -->
-  <script id="regional-events" type="application/json">
-[
-  {
-    "date": "2027-01-16",
-    "type": "freestyle",
-    "organiser": "West Coast Swing Sheffield",
-    "location": "Sheffield",
-    "teachers": [
-      "James Barlett"
-    ],
-    "class_hours": 1,
-    "social": false
-  },
-  {
-    "date": "2027-01-30",
-    "type": "bootcamp",
-    "organiser": "Swing Renegades",
-    "location": "Leeds",
-    "social": false
-  },
-  {
-    "date": "2027-03-20",
-    "type": "workshop",
-    "organiser": "West Coast Swing Sheffield",
-    "location": "Sheffield",
-    "teachers": [
-      "Coleen Man"
-    ],
-    "class_hours": 3,
-    "social": true
-  },
-  {
-    "date": "2027-04-10",
-    "type": "progressive",
-    "organiser": "Swing Renegades",
-    "location": "Leeds",
-    "social": true
-  },
-  {
-    "date": "2027-04-17",
-    "type": "freestyle",
-    "organiser": "West Coast Swing Sheffield",
-    "location": "Sheffield",
-    "teachers": [
-      "Natasha Holmes",
-      "Andy Holmes"
-    ],
-    "class_hours": 1,
-    "social": false
-  },
-  {
-    "date": "2027-05-08",
-    "type": "bootcamp",
-    "organiser": "Swing Renegades",
-    "location": "Leeds",
-    "social": false
-  },
-  {
-    "date": "2027-05-15",
-    "type": "workshop",
-    "organiser": "West Coast Swing Sheffield",
-    "location": "Sheffield",
-    "teachers": [
-      "Ekow",
-      "Tash"
-    ],
-    "social": true
-  },
-  {
-    "date": "2027-06-19",
-    "type": "freestyle",
-    "organiser": "West Coast Swing Sheffield",
-    "location": "Sheffield",
-    "teachers": [
-      "Gina",
-      "Ash"
-    ],
-    "class_hours": 1,
-    "social": false
-  },
-  {
-    "date": "2027-06-26",
-    "type": "progressive",
-    "organiser": "Swing Renegades",
-    "location": "Leeds",
-    "social": true
-  },
-  {
-    "date": "2027-07-24",
-    "type": "bootcamp",
-    "organiser": "Swing Renegades",
-    "location": "Leeds",
-    "social": false
-  },
-  {
-    "date": "2027-09-11",
-    "type": "progressive",
-    "organiser": "Swing Renegades",
-    "location": "Leeds",
-    "social": true
-  },
-  {
-    "date": "2027-09-18",
-    "type": "workshop",
-    "organiser": "West Coast Swing Sheffield",
-    "location": "Sheffield",
-    "teachers": [
-      "Orhiane Dang"
-    ],
-    "class_hours": 3,
-    "social": true
-  },
-  {
-    "date": "2027-10-16",
-    "type": "freestyle",
-    "organiser": "West Coast Swing Sheffield",
-    "location": "Sheffield",
-    "teachers": [
-      "Dawn Gennery"
-    ],
-    "class_hours": 1,
-    "social": false
-  },
-  {
-    "date": "2027-10-16",
-    "type": "bootcamp",
-    "organiser": "Swing Renegades",
-    "location": "Leeds",
-    "social": false
-  },
-  {
-    "date": "2027-11-19",
-    "end_date": "2027-11-21",
-    "type": "intensive",
-    "organiser": "West Coast Swing Sheffield",
-    "location": "Sheffield",
-    "teachers": [
-      "Fran Vidal",
-      "Ellen Damcombe"
-    ],
-    "class_hours": 7,
-    "social": true,
-    "social_hours": 9
-  }
-]
-  </script>
-
   <script>
     // Events that mean we're not running our regular Friday evening
     const events = [
@@ -573,39 +425,52 @@ Instagram: https://www.instagram.com/manchesterwestcoastswing
       return text;
     }
 
-    const regionalEvents = JSON.parse(document.getElementById('regional-events').textContent);
-    const sixWeeksFromNow = dateFns.endOfDay(dateFns.addWeeks(now, 6));
-    const startOfToday = dateFns.startOfDay(now);
+    function showUpcomingEvents(regionalEvents) {
+      const sixWeeksFromNow = dateFns.endOfDay(dateFns.addWeeks(now, 6));
+      const startOfToday = dateFns.startOfDay(now);
 
-    let nextEvents = regionalEvents
-      .map(event => ({
-        ...event,
-        start: dateFns.parseISO(event.date),
-        end: dateFns.parseISO(event.end_date ?? event.date),
-      }))
-      .filter(event => event.end >= startOfToday && event.start <= sixWeeksFromNow)
-      .sort((a, b) => a.start - b.start);
+      let nextEvents = regionalEvents
+        .map(event => ({
+          ...event,
+          start: dateFns.parseISO(event.date),
+          end: dateFns.parseISO(event.end_date ?? event.date),
+        }))
+        .filter(event => event.end >= startOfToday && event.start <= sixWeeksFromNow)
+        .sort((a, b) => a.start - b.start);
 
-    let upcomingLines = ["*Upcoming West Coast Swing events nearby*", ""];
-    if (nextEvents.length === 0) {
-      upcomingLines.push("Nothing in the next six weeks.");
-    }
-    for (let event of nextEvents) {
-      upcomingLines.push(`*${formatEventDates(event.start, event.end)}* - ${event.location}`);
-      upcomingLines.push(describeEvent(event));
-      upcomingLines.push(`_${event.organiser}_`);
-      if (event.notes) {
-        upcomingLines.push(event.notes);
+      let lines = ["*Upcoming West Coast Swing events nearby*", ""];
+      if (nextEvents.length === 0) {
+        lines.push("Nothing in the next six weeks.");
       }
-      upcomingLines.push("");
-    }
-    let upcomingText = upcomingLines.join("\n").trim();
+      for (let event of nextEvents) {
+        lines.push(`*${formatEventDates(event.start, event.end)}* - ${event.location}`);
+        lines.push(describeEvent(event));
+        lines.push(`_${event.organiser}_`);
+        if (event.notes) {
+          lines.push(event.notes);
+        }
+        lines.push("");
+      }
+      let text = lines.join("\n").trim();
 
-    document.getElementById('upcoming-events').textContent = upcomingText;
-    document.getElementById('copy-upcoming-events').addEventListener('click', event => {
-      navigator.clipboard.writeText(upcomingText);
-      event.target.textContent = "Copied";
-    });
+      document.getElementById('upcoming-events').textContent = text;
+      document.getElementById('copy-upcoming-events').addEventListener('click', event => {
+        navigator.clipboard.writeText(text);
+        event.target.textContent = "Copied";
+      });
+    }
+
+    // events.json is generated from events.yml by `just events`
+    fetch("./events.json", { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+        return response.json();
+      })
+      .then(showUpcomingEvents)
+      .catch(error => {
+        document.getElementById('upcoming-events').textContent =
+          `Couldn't load events.json (${error.message}). Run \`just events\` and view the page through \`just serve\`.`;
+      });
   </script>
 
 </body>
