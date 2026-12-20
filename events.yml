@@ -1,0 +1,138 @@
+# West Coast Swing events, ours and other organisers
+#
+# One entry per event, in date order. To add an event, copy an existing
+# entry and change the values.
+#
+# Fields:
+#   date:         first day, as YYYY-MM-DD (quote it so it stays a string)
+#   end_date:     last day, only for events over more than one day
+#   type:         freestyle | workshop | intensive | progressive | bootcamp
+#                 (progressive = "Progressive Workshops and Socials",
+#                  bootcamp = "Beginner Bootcamp")
+#   organiser:    who is running the event
+#   location:     town or city where it takes place
+#   teachers:     list of names, one per line
+#   class_hours:  hours of classes (leave out if not decided yet)
+#   social:       true if there's an evening social, otherwise false
+#   social_hours: hours of social dancing (optional)
+#   notes:        any extra text to show (optional)
+
+events:
+  - date: "2027-01-16"
+    type: freestyle
+    organiser: West Coast Swing Sheffield
+    location: Sheffield
+    teachers:
+      - James Barlett
+    class_hours: 1
+    social: false
+
+  - date: "2027-01-30"
+    type: bootcamp
+    organiser: Swing Renegades
+    location: Leeds
+    social: false
+
+  - date: "2027-03-20"
+    type: workshop
+    organiser: West Coast Swing Sheffield
+    location: Sheffield
+    teachers:
+      - Coleen Man
+    class_hours: 3
+    social: true
+
+  - date: "2027-04-10"
+    type: progressive
+    organiser: Swing Renegades
+    location: Leeds
+    social: true
+
+  - date: "2027-04-17"
+    type: freestyle
+    organiser: West Coast Swing Sheffield
+    location: Sheffield
+    teachers:
+      - Natasha Holmes
+      - Andy Holmes
+    class_hours: 1
+    social: false
+
+  - date: "2027-05-08"
+    type: bootcamp
+    organiser: Swing Renegades
+    location: Leeds
+    social: false
+
+  - date: "2027-05-15"
+    type: workshop
+    organiser: West Coast Swing Sheffield
+    location: Sheffield
+    teachers:
+      - Ekow
+      - Tash
+    social: true
+
+  - date: "2027-06-19"
+    type: freestyle
+    organiser: West Coast Swing Sheffield
+    location: Sheffield
+    teachers:
+      - Gina
+      - Ash
+    class_hours: 1
+    social: false
+
+  - date: "2027-06-26"
+    type: progressive
+    organiser: Swing Renegades
+    location: Leeds
+    social: true
+
+  - date: "2027-07-24"
+    type: bootcamp
+    organiser: Swing Renegades
+    location: Leeds
+    social: false
+
+  - date: "2027-09-11"
+    type: progressive
+    organiser: Swing Renegades
+    location: Leeds
+    social: true
+
+  - date: "2027-09-18"
+    type: workshop
+    organiser: West Coast Swing Sheffield
+    location: Sheffield
+    teachers:
+      - Orhiane Dang
+    class_hours: 3
+    social: true
+
+  - date: "2027-10-16"
+    type: freestyle
+    organiser: West Coast Swing Sheffield
+    location: Sheffield
+    teachers:
+      - Dawn Gennery
+    class_hours: 1
+    social: false
+
+  - date: "2027-10-16"
+    type: bootcamp
+    organiser: Swing Renegades
+    location: Leeds
+    social: false
+
+  - date: "2027-11-19"
+    end_date: "2027-11-21"
+    type: intensive
+    organiser: West Coast Swing Sheffield
+    location: Sheffield
+    teachers:
+      - Fran Vidal
+      - Ellen Damcombe
+    class_hours: 7
+    social: true
+    social_hours: 9
