@@ -10,6 +10,7 @@
   <meta name="description" content="">
 
   <script src="https://cdn.jsdelivr.net/npm/date-fns@4.1.0/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 
   <!-- <link rel="icon" href="/favicon.ico" sizes="any"> -->
   <!-- <link rel="icon" href="/icon.svg" type="image/svg+xml"> -->
@@ -150,8 +151,9 @@
   <main>
     <div class="section standard">
       <h2>Our Instagram</h2>
+      <p><button class="copy-image">Copy image</button></p>
       <div id="instagram-border">
-        <div id="instagram">
+        <div id="instagram" data-image>
           <div class="block">
             <p>
               Join us on
@@ -191,8 +193,9 @@
 
     <div class="section standard">
       <h2>Our Instagram Cancelled</h2>
+      <p><button class="copy-image">Copy image</button></p>
       <div id="instagram-border">
-        <div id="instagram" class="flex-center">
+        <div id="instagram" class="flex-center" data-image>
           <div class="block">
             <p class="my-1">
               No classes or social on
@@ -273,9 +276,9 @@
     <div class="section">
       <h2>Our Facebook Cancelled</h2>
 
-      <p>Dev-tools screenshot to get the image with up to date text.</p>
+      <p><button class="copy-image">Copy image</button></p>
 
-      <div id="facebook-cancelled">
+      <div id="facebook-cancelled" data-image>
           <div class="block">
             <p class="my-1 text-lg">
               No classes or social on <b class="date-insta">- placeholder -</b>
@@ -471,6 +474,31 @@ Instagram: https://www.instagram.com/manchesterwestcoastswing
         document.getElementById('upcoming-events').textContent =
           `Couldn't load events.json (${error.message}). Run \`just events\` and view the page through \`just serve\`.`;
       });
+
+    // "Copy image" buttons: render the section's [data-image] element to a PNG.
+    // pixelRatio 1.5 turns the 720x1280 Instagram story into 1080x1920.
+    for (let button of document.querySelectorAll('.copy-image')) {
+      let label = button.textContent;
+      button.addEventListener('click', async () => {
+        let node = button.closest('.section').querySelector('[data-image]');
+        let render = htmlToImage.toBlob(node, { pixelRatio: 1.5 });
+        button.textContent = "Copying...";
+        try {
+          // Passing the promise keeps Safari happy that this is still the click
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': render })]);
+          button.textContent = "Copied";
+        } catch (error) {
+          // Clipboard images not allowed here: download the PNG instead
+          console.error(error);
+          let link = document.createElement('a');
+          link.href = URL.createObjectURL(await render);
+          link.download = `${node.id}.png`;
+          link.click();
+          button.textContent = "Downloaded instead";
+        }
+        setTimeout(() => button.textContent = label, 2000);
+      });
+    }
   </script>
 
 </body>
