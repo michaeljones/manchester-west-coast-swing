@@ -1,0 +1,14 @@
+/*
+ * Tailwind entry point. Built into site/css/tailwind.css by `just css`.
+ *
+ * Preflight (Tailwind's CSS reset) is deliberately left out so that the
+ * existing hand-written page styles keep working unchanged. Swap these
+ * imports for `@import "tailwindcss" source(none);` to enable it.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+/* Only scan the deployed site's HTML for class names. */
+@source "../site/**/*.html";
