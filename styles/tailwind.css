@@ -49,6 +49,27 @@
   }
 
   button {
-    @apply cursor-pointer rounded border border-gray-400 bg-gray-100 px-3 py-1 text-sm hover:bg-gray-200 active:bg-gray-300;
+    @apply inline-flex shrink-0 cursor-pointer items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-xs transition-colors select-none;
+    @apply hover:border-gray-400 hover:bg-gray-50 active:bg-gray-100;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+  }
+}
+
+@layer components {
+  /* A heading with its actions (e.g. copy buttons) pushed to the right. */
+  .heading-row {
+    @apply flex items-center justify-between gap-4;
+
+    & > :is(h1, h2, h3) {
+      @apply my-0;
+    }
+
+    &:has(> h2) {
+      @apply mb-4;
+    }
+
+    &:has(> h3) {
+      @apply mt-8 mb-3;
+    }
   }
 }

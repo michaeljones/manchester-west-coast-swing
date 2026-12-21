@@ -102,8 +102,10 @@
 
   <main>
     <div class="section standard">
-      <h2>Our Instagram</h2>
-      <p><button class="copy-image">Copy image</button></p>
+      <div class="heading-row">
+        <h2>Our Instagram</h2>
+        <button class="copy-image">Copy image</button>
+      </div>
       <div id="instagram-border">
         <div id="instagram" data-image>
           <div class="my-6 w-full text-center">
@@ -144,8 +146,10 @@
     </div>
 
     <div class="section standard">
-      <h2>Our Instagram Cancelled</h2>
-      <p><button class="copy-image">Copy image</button></p>
+      <div class="heading-row">
+        <h2>Our Instagram Cancelled</h2>
+        <button class="copy-image">Copy image</button>
+      </div>
       <div id="instagram-border">
         <div id="instagram" class="flex-center" data-image>
           <div class="my-6 w-full text-center">
@@ -164,8 +168,10 @@
     </div>
 
     <div class="section standard">
-      <h2>Our WhatsApp</h2>
-      <p><button class="copy-text">Copy</button></p>
+      <div class="heading-row">
+        <h2>Our WhatsApp</h2>
+        <button class="copy-text">Copy</button>
+      </div>
       <div class="message">
       <p>This <span id="date-whatsapp">- placeholder -</span>, we are at our regular venue Tib St Studio - 72 Tib Street, in the Northern Quarter - https://maps.app.goo.gl/LHkv5cFfCw9UjJWQ7 - use the buzzer labelled 'Tib St Studio' on the left hand side of the door and come up to the first floor!</p>
 
@@ -181,35 +187,39 @@
       <p>It is £10 for the evening and there is an introductory offer of £20 for four evenings. Beyond the starter offer you can pay £35 for four evenings. Looking forward to seeing everyone there :) Message an organiser or reply below if you have any questions :)</p>
       </div>
 
-      <h3>Follow up messages:</h3>
-
-      <p><button class="copy-text">Copy</button></p>
+      <div class="heading-row">
+        <h3>Follow up messages:</h3>
+        <button class="copy-text">Copy</button>
+      </div>
       <div class="message" id="whatsapp-reminders"></div>
     </div>
 
     <div class="section standard">
-      <h2>Our WhatsApp Cancelled</h2>
-
-      <p><button class="copy-text">Copy</button></p>
+      <div class="heading-row">
+        <h2>Our WhatsApp Cancelled</h2>
+        <button class="copy-text">Copy</button>
+      </div>
       <div class="message">
       <p>*Reminder*: there are *no classes or social this Friday* as enough of us are at <span id="event-this-friday">_Insert Event_</span>. We'll be back on *<span class="date-insta-next">-</span>* with our regular evening :)</p>
       </div>
     </div>
 
     <div class="section standard">
-      <h2>Our WhatsApp Upcoming Events</h2>
-
+      <div class="heading-row">
+        <h2>Our WhatsApp Upcoming Events</h2>
+        <button class="copy-text">Copy</button>
+      </div>
       <p>Events in the region over the next 6 weeks. Post at the start of each month.</p>
-
-      <p><button class="copy-text">Copy</button></p>
       <div class="message">
         <p id="upcoming-events" style="white-space: pre-wrap"></p>
       </div>
     </div>
 
     <div class="section standard">
-      <h2>Our Facebook Group</h2>
-      <p><button class="copy-text">Copy</button></p>
+      <div class="heading-row">
+        <h2>Our Facebook Group</h2>
+        <button class="copy-text">Copy</button>
+      </div>
       <div class="message">
       <div id="facebook-reminders"></div>
 
@@ -237,9 +247,10 @@
     </div>
 
     <div class="section">
-      <h2>Our Facebook Cancelled</h2>
-
-      <p><button class="copy-image">Copy image</button></p>
+      <div class="heading-row">
+        <h2>Our Facebook Cancelled</h2>
+        <button class="copy-image">Copy image</button>
+      </div>
 
       <div id="facebook-cancelled" data-image>
           <div class="my-6 w-full text-center">
@@ -269,9 +280,10 @@
 
       </ul>
       
-      <h3>Message</h3>
-
-      <p><button class="copy-text">Copy</button></p>
+      <div class="heading-row">
+        <h3>Message</h3>
+        <button class="copy-text">Copy</button>
+      </div>
       <div class="message">
       <p>Hey folks, ever wanted to try west coast swing? We run classes and a social every Friday at Tib St Studio in the Northern Quarter. Beginners class from 7:45pm. £10 for the whole evening and there's a starter deal of £20 for 4 evenings. Get in touch if you have any questions 🙂</p>
       <p>
@@ -280,9 +292,10 @@ Instagram: https://www.instagram.com/manchesterwestcoastswing
       </p>
       </div>
 
-      <h3>Image</h3>
-
-      <p><button class="copy-image">Copy image</button></p>
+      <div class="heading-row">
+        <h3>Image</h3>
+        <button class="copy-image">Copy image</button>
+      </div>
 
       <img src="./images/share-image-04.png" style="width: 100%" data-image />
 
@@ -487,7 +500,11 @@ Instagram: https://www.instagram.com/manchesterwestcoastswing
 
     for (let button of document.querySelectorAll('.copy-text')) {
       button.addEventListener('click', async () => {
+        // The .message after the button's heading row (skipping any notes in between)
         let message = button.parentElement.nextElementSibling;
+        while (message && !message.classList.contains('message')) {
+          message = message.nextElementSibling;
+        }
         let text = toPlainText(message);
         let html = visibleBlocks(message).map(child => child.outerHTML).join('\n');
         try {
