@@ -21,128 +21,80 @@
   <!-- <meta name="theme-color" content="#fafafa"> -->
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    p {
-      margin: 10px 0;
-      padding: 0;
-    }
-
-    main {
-      display: flex;
-      flex-direction: column;
-
-      align-items: center;
-
-      font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-
-      & > div.standard {
-        width: 800px;
+    /* Page-specific styles. Shared element styles live in styles/tailwind.css. */
+    @layer base {
+      h2, h3 {
+        user-select: none;
       }
     }
 
-    h2, h3 {
-      user-select: none;
-    }
+    @layer components {
+      main {
+        display: flex;
+        flex-direction: column;
 
-    .my-1 {
-      margin: 10px 0;
-    }
+        align-items: center;
 
-    .my-2 {
-      margin: 20px 0;
-    }
-
-    .my-4 {
-      margin: 40px 0;
-    }
-
-    .my-8 {
-      margin: 80px 0;
-    }
-
-    .mt-8 {
-      margin-top: 80px;
-    }
-
-    .mb-8 {
-      margin-bottom: 80px;
-    }
-
-    .mt-12 {
-      margin-top: 120px;
-    }
-
-    .text-lg {
-      font-size: 32px;
-    }
-
-    .text-md {
-      font-size: 24px;
-    }
-
-    .block {
-      margin: 25px 0;
-      text-align: center;
-      width: 100%;
-    }
-
-    #instagram {
-      display: flex;
-      flex-direction: column;
-
-      width: 720px;
-      height: 1280px;
-
-      font-size: 35px;
-
-      padding: 40px;
-
-      background-image: url("./images/instagram-background.jpeg");
-
-      & p {
-        line-height: 3.5rem;
+        & > div.standard {
+          width: 800px;
+        }
       }
-    }
 
-    #instagram-border {
-      border: 1px solid black;
-    }
+      #instagram {
+        display: flex;
+        flex-direction: column;
 
-    #facebook-cancelled {
-      display: flex;
-      flex-direction: column;
+        width: 720px;
+        height: 1280px;
 
-      justify-content: center;
-      align-items: center;
+        font-size: 35px;
 
-      width: 1200px;
-      height: 630px;
+        padding: 40px;
 
-      color: white;
+        background-image: url("./images/instagram-background.jpeg");
 
-      padding: 40px;
+        & p {
+          line-height: 3.5rem;
+        }
+      }
 
-      border: 1px solid black;
-      background-image: url("./images/cancelled-blank.png");
-    }
+      #instagram-border {
+        border: 1px solid black;
+      }
 
-    .section {
-      border: 1px solid black;
-      padding: 38px;
-    }
+      #facebook-cancelled {
+        display: flex;
+        flex-direction: column;
 
-    .section + .section {
-      margin-top: 40px;
-    }
+        justify-content: center;
+        align-items: center;
 
-    .flex-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+        width: 1200px;
+        height: 630px;
+
+        color: white;
+
+        padding: 40px;
+
+        border: 1px solid black;
+        background-image: url("./images/cancelled-blank.png");
+      }
+
+      .section {
+        border: 1px solid black;
+        padding: 38px;
+      }
+
+      .section + .section {
+        margin-top: 40px;
+      }
+
+      .flex-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -155,25 +107,25 @@
       <p><button class="copy-image">Copy image</button></p>
       <div id="instagram-border">
         <div id="instagram" data-image>
-          <div class="block">
+          <div class="my-6 w-full text-center">
             <p>
               Join us on
             </p>
             <p>
               <b id="date-insta">- placeholder -</b>
             </p>
-            <p class="my-1">
+            <p class="my-2.5">
               for lessons and a social party.
             </p>
           </div>
 
-          <div class="block">
+          <div class="my-6 w-full text-center">
             <p>
             📍Location<br> <b>Tib Street Studio</b><br> 72 Tib Street<br> Northern Quarter<br> Manchester, M4 1LG
             </p>
           </div>
 
-          <div class="block">
+          <div class="my-6 w-full text-center">
             <p>
               7:05 - 7:45pm - Intermediate<br/>
               7:50 - 8:30pm - Beginners<br/>
@@ -182,7 +134,7 @@
             </p>
           </div>
 
-          <div class="block">
+          <div class="my-6 w-full text-center">
             <p>
               Come at 7:45pm for beginner's if you're new!<br/><br/>
               See you soon!
@@ -197,16 +149,16 @@
       <p><button class="copy-image">Copy image</button></p>
       <div id="instagram-border">
         <div id="instagram" class="flex-center" data-image>
-          <div class="block">
-            <p class="my-1">
+          <div class="my-6 w-full text-center">
+            <p class="my-2.5">
               No classes or social on
             </p>
-            <p class="my-1">
+            <p class="my-2.5">
               <b class="date-insta">- placeholder -</b>
             </p>
-            <p class="mt-12"> We'll be back on  </p>
+            <p class="mt-30"> We'll be back on  </p>
             <p class="date-insta-next">- placeholder -</p>
-            <p class="mb-8"> with our regular evening </p>
+            <p class="mb-20"> with our regular evening </p>
           </div>
         </div>
       </div>
@@ -291,11 +243,11 @@
       <p><button class="copy-image">Copy image</button></p>
 
       <div id="facebook-cancelled" data-image>
-          <div class="block">
-            <p class="my-1 text-lg">
+          <div class="my-6 w-full text-center">
+            <p class="my-2.5 text-[32px]">
               No classes or social on <b class="date-insta">- placeholder -</b>
             </p>
-            <p class="mt-8 text-md"> We'll be back on <b class="date-insta-next">- placeholder -</b></p>
+            <p class="mt-20 text-2xl"> We'll be back on <b class="date-insta-next">- placeholder -</b></p>
           </div>
       </div>
     </div>

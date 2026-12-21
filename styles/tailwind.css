@@ -1,14 +1,54 @@
 /*
  * Tailwind entry point. Built into site/css/tailwind.css by `just css`.
- *
- * Preflight (Tailwind's CSS reset) is deliberately left out so that the
- * existing hand-written page styles keep working unchanged. Swap these
- * imports for `@import "tailwindcss" source(none);` to enable it.
  */
-@layer theme, base, components, utilities;
-
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tailwindcss" source(none);
 
 /* Only scan the deployed site's HTML for class names. */
 @source "../site/**/*.html";
+
+/*
+ * Preflight strips the browser's default styles from headings, lists, links
+ * and buttons. These put back a plain, consistent look shared by every page.
+ * Anything here can be overridden with utility classes in the HTML.
+ */
+@layer base {
+  body {
+    @apply text-gray-900;
+  }
+
+  main {
+    @apply font-sans;
+  }
+
+  h1 {
+    @apply my-6 text-4xl font-bold;
+  }
+
+  h2 {
+    @apply mt-0 mb-4 text-3xl font-bold;
+  }
+
+  h3 {
+    @apply mt-8 mb-3 text-xl font-semibold;
+  }
+
+  p {
+    @apply my-2.5;
+  }
+
+  ul {
+    @apply my-2.5 list-disc pl-10;
+  }
+
+  ol {
+    @apply my-2.5 list-decimal pl-10;
+  }
+
+  a {
+    @apply text-blue-700 underline hover:text-blue-900;
+  }
+
+  button {
+    @apply cursor-pointer rounded border border-gray-400 bg-gray-100 px-3 py-1 text-sm hover:bg-gray-200 active:bg-gray-300;
+  }
+}
