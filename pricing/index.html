@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title></title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../css/tailwind.css">
   <meta name="description" content="">
 
   <script src="https://cdn.jsdelivr.net/npm/date-fns@4.1.0/cdn.min.js"></script>
@@ -19,111 +19,91 @@
   <!-- <meta name="theme-color" content="#fafafa"> -->
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    /* Page-specific styles. Shared element styles live in styles/tailwind.css. */
+    @layer components {
+      .instagram {
+        display: flex;
+        flex-direction: column;
 
-    p {
-      margin: 10px 0;
-      padding: 0;
-    }
+        width: 720px;
+        height: 1280px;
 
-    main {
-      font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-    }
+        font-size: 35px;
 
-    .my-1 {
-      margin: 10px 0;
-    }
+        padding: 40px;
 
-    .block {
-      margin: 25px 0;
-      text-align: center;
-      width: 100%;
-    }
+        background-image: url("./images/instagram-background.jpeg");
 
-    .instagram {
-      display: flex;
-      flex-direction: column;
-
-      width: 720px;
-      height: 1280px;
-
-      font-size: 35px;
-
-      padding: 40px;
-
-      background-image: url("./images/instagram-background.jpeg");
-
-      & p {
-        line-height: 3.5rem;
-      }
-    }
-
-    .instagram-border {
-      border: 1px solid black;
-    }
-
-    .section {
-      display: flex;
-
-      gap: 20px;
-    }
-
-    .section + .section {
-      margin-top: 40px;
-    }
-
-    .prices {
-      display: flex;
-      height: 100%;
-
-      justify-content: center;
-      align-items: center;
-
-      font-size: 100px;
-    }
-
-    .offer {
-      display: flex;
-      height: 100%;
-
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-
-      font-size: 50px;
-
-      & p {
-        padding: 20px 20px;
-
-      }
-      & .cost {
-        padding-top: 80px;
-      }
-    }
-
-    .regular {
-      display: flex;
-      height: 100%;
-
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-
-      font-size: 50px;
-
-      & p {
-        padding: 20px 20px;
+        & p {
+          line-height: 3.5rem;
+        }
       }
 
-      & .cost {
-        padding-top: 80px;
+      .instagram-border {
+        border: 1px solid black;
       }
-    }
 
-    .cost {
-      font-size: 100px;
+      .section {
+        display: flex;
+
+        gap: 20px;
+      }
+
+      .section + .section {
+        margin-top: 40px;
+      }
+
+      .prices {
+        display: flex;
+        height: 100%;
+
+        justify-content: center;
+        align-items: center;
+
+        font-size: 100px;
+      }
+
+      .offer {
+        display: flex;
+        height: 100%;
+
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 50px;
+
+        & p {
+          padding: 20px 20px;
+
+        }
+        & .cost {
+          padding-top: 80px;
+        }
+      }
+
+      .regular {
+        display: flex;
+        height: 100%;
+
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 50px;
+
+        & p {
+          padding: 20px 20px;
+        }
+
+        & .cost {
+          padding-top: 80px;
+        }
+      }
+
+      .cost {
+        font-size: 100px;
+      }
     }
   </style>
 </head>

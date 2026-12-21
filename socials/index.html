@@ -6,10 +6,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title></title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../css/tailwind.css">
   <meta name="description" content="">
 
   <script src="https://cdn.jsdelivr.net/npm/date-fns@4.1.0/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 
   <!-- <link rel="icon" href="/favicon.ico" sizes="any"> -->
   <!-- <link rel="icon" href="/icon.svg" type="image/svg+xml"> -->
@@ -19,128 +20,80 @@
   <!-- <meta name="theme-color" content="#fafafa"> -->
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    p {
-      margin: 10px 0;
-      padding: 0;
-    }
-
-    main {
-      display: flex;
-      flex-direction: column;
-
-      align-items: center;
-
-      font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-
-      & > div.standard {
-        width: 800px;
+    /* Page-specific styles. Shared element styles live in styles/tailwind.css. */
+    @layer base {
+      h2, h3 {
+        user-select: none;
       }
     }
 
-    h2, h3 {
-      user-select: none;
-    }
+    @layer components {
+      main {
+        display: flex;
+        flex-direction: column;
 
-    .my-1 {
-      margin: 10px 0;
-    }
+        align-items: center;
 
-    .my-2 {
-      margin: 20px 0;
-    }
-
-    .my-4 {
-      margin: 40px 0;
-    }
-
-    .my-8 {
-      margin: 80px 0;
-    }
-
-    .mt-8 {
-      margin-top: 80px;
-    }
-
-    .mb-8 {
-      margin-bottom: 80px;
-    }
-
-    .mt-12 {
-      margin-top: 120px;
-    }
-
-    .text-lg {
-      font-size: 32px;
-    }
-
-    .text-md {
-      font-size: 24px;
-    }
-
-    .block {
-      margin: 25px 0;
-      text-align: center;
-      width: 100%;
-    }
-
-    #instagram {
-      display: flex;
-      flex-direction: column;
-
-      width: 720px;
-      height: 1280px;
-
-      font-size: 35px;
-
-      padding: 40px;
-
-      background-image: url("./images/instagram-background.jpeg");
-
-      & p {
-        line-height: 3.5rem;
+        & .standard {
+          width: 800px;
+        }
       }
-    }
 
-    #instagram-border {
-      border: 1px solid black;
-    }
+      #instagram {
+        display: flex;
+        flex-direction: column;
 
-    #facebook-cancelled {
-      display: flex;
-      flex-direction: column;
+        width: 720px;
+        height: 1280px;
 
-      justify-content: center;
-      align-items: center;
+        font-size: 35px;
 
-      width: 1200px;
-      height: 630px;
+        padding: 40px;
 
-      color: white;
+        background-image: url("./images/instagram-background.jpeg");
 
-      padding: 40px;
+        & p {
+          line-height: 3.5rem;
+        }
+      }
 
-      border: 1px solid black;
-      background-image: url("./images/cancelled-blank.png");
-    }
+      #instagram-border {
+        border: 1px solid black;
+      }
 
-    .section {
-      border: 1px solid black;
-      padding: 38px;
-    }
+      #facebook-cancelled {
+        display: flex;
+        flex-direction: column;
 
-    .section + .section {
-      margin-top: 40px;
-    }
+        justify-content: center;
+        align-items: center;
 
-    .flex-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+        width: 1200px;
+        height: 630px;
+
+        color: white;
+
+        padding: 40px;
+
+        border: 1px solid black;
+        background-image: url("./images/cancelled-blank.png");
+      }
+
+      .section {
+        border: 1px solid black;
+        padding: 38px;
+      }
+
+      .section + .section {
+        margin-top: 40px;
+      }
+
+      .flex-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -148,181 +101,242 @@
 <body>
 
   <main>
-    <div class="section standard">
-      <h2>Our Instagram</h2>
-      <div id="instagram-border">
-        <div id="instagram">
-          <div class="block">
-            <p>
-              Join us on
-            </p>
-            <p>
-              <b id="date-insta">- placeholder -</b>
-            </p>
-            <p class="my-1">
-              for lessons and a social party.
-            </p>
-          </div>
+    <nav class="tabs standard">
+      <a href="#weekly" data-tab="weekly">Weekly running</a>
+      <a href="#cancelled" data-tab="cancelled">Weekly cancelled</a>
+      <a href="#monthly" data-tab="monthly">Monthly</a>
+    </nav>
 
-          <div class="block">
-            <p>
-            📍Location<br> <b>Tib Street Studio</b><br> 72 Tib Street<br> Northern Quarter<br> Manchester, M4 1LG
-            </p>
-          </div>
+    <div class="tab-panel" data-tab-panel="weekly">
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our Instagram</h2>
+          <button class="copy-image">Copy image</button>
+        </div>
+        <div id="instagram-border">
+          <div id="instagram" data-image>
+            <div class="my-6 w-full text-center">
+              <p>
+                Join us on
+              </p>
+              <p>
+                <b id="date-insta">- placeholder -</b>
+              </p>
+              <p class="my-2.5">
+                for lessons and a social party.
+              </p>
+            </div>
 
-          <div class="block">
-            <p>
-              7:05 - 7:45pm - Intermediate<br/>
-              7:50 - 8:30pm - Beginners<br/>
-              8:35 - 9:15pm - Improvers<br/>
-              9:15 - 11:00pm - Social dancing!<br/>
-            </p>
-          </div>
+            <div class="my-6 w-full text-center">
+              <p>
+              📍Location<br> <b>Tib Street Studio</b><br> 72 Tib Street<br> Northern Quarter<br> Manchester, M4 1LG
+              </p>
+            </div>
 
-          <div class="block">
-            <p>
-              Come at 7:45pm for beginner's if you're new!<br/><br/>
-              See you soon!
-            </p>
+            <div class="my-6 w-full text-center">
+              <p>
+                7:05 - 7:45pm - Intermediate<br/>
+                7:50 - 8:30pm - Beginners<br/>
+                8:35 - 9:15pm - Improvers<br/>
+                9:15 - 11:00pm - Social dancing!<br/>
+              </p>
+            </div>
+
+            <div class="my-6 w-full text-center">
+              <p>
+                Come at 7:45pm for beginner's if you're new!<br/><br/>
+                See you soon!
+              </p>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our WhatsApp</h2>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message">
+        <p>This <span id="date-whatsapp">- placeholder -</span>, we are at our regular venue Tib St Studio - 72 Tib Street, in the Northern Quarter - https://maps.app.goo.gl/LHkv5cFfCw9UjJWQ7 - use the buzzer labelled 'Tib St Studio' on the left hand side of the door and come up to the first floor!</p>
+
+        <p>Here’s what the evening will look like:</p>
+
+        <ul>
+            <li>7:05 - 7:45pm: Intermediate (Level 3)</li>
+            <li>7:50 - 8:30pm: Beginners (Level 1)</li>
+            <li>8:35 - 9:15pm: Improvers (Level 2)</li>
+            <li>9:15 - 11:00pm: Social dancing</li>
+        </ul>
+
+        <p>It is £10 for the evening and there is an introductory offer of £20 for four evenings. Beyond the starter offer you can pay £35 for four evenings. Looking forward to seeing everyone there :) Message an organiser or reply below if you have any questions :)</p>
+        </div>
+
+        <div class="heading-row">
+          <h3>Follow up messages:</h3>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message" id="whatsapp-reminders"></div>
+      </div>
+
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our Facebook Group</h2>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message">
+        <div id="facebook-reminders"></div>
+
+        <p>This <b id="date-fb">- placeholder -</b>, we are at our regular venue Tib St Studio - 72 Tib Street, right in the heart of Manchester’s Northern Quarter.</p>
+
+        <p>Here’s what the evening will look like:</p>
+
+        <ul>
+            <li>7:05 - 7:45pm: Intermediate (Level 3)</li>
+            <li>7:50 - 8:30pm: Beginners (Level 1)</li>
+            <li>8:35 - 9:15pm: Improvers (Level 2)</li>
+            <li>9:15 - 11:00pm: Social dancing</li>
+        </ul>
+
+        <p>If you’re just starting out with West Coast Swing we’d recommend arriving at 7:45pm in time for the beginners class — it’s a great way to ease in.</p>
+
+        <p>If you're feeling confident with your fundamentals, you're very welcome to join us from 8:30pm for the improvers session.</p>
+
+        <p>If you're already dancing at a more experienced level and aren't quite sure which class would suit you best, feel free to send us a message so we can tell you more.</p>
+
+        <p>It is £10 for the evening and there is an introductory offer of £20 for four evenings. The evenings do not need to be consecutive.  Beyond the starter offer you can pay £35 for four evenings.</p> 
+
+        <p>And finally, this week’s video is</p>
+        </div>
+      </div>
+
+      <div class="section standard">
+        <h2>Other Facebook Groups</h2>
+
+        <h3>Groups</h3>
+
+        <p>Try not to post too often. Every two weeks max, I think. We can hopefuly establish a rota at some point.</p>
+
+        <ul>
+          <li><a href="https://www.facebook.com/groups/THEDENMANCHESTER">Manchester Dance Scene</a></li>
+          <li><a href="https://www.facebook.com/groups/honeyblues">Honey Blues Dancing - Manchester</a> - Don't post in the week running up to their monthly event.</li>
+          <li><a href="https://www.facebook.com/groups/1568515683267123/">Manchester Dance CommUNITY</a></li>
+          <li><a href="https://www.facebook.com/groups/MUSDS">Manchester (University) Swing Dance Society</a></li>
+          <li><a href="https://www.facebook.com/groups/188152634617420/">Classes in Manchester</a></li>
+          <li><a href="https://www.facebook.com/groups/1572149136408300">MANCHESTER DANCERS - ALL GENRES</a></li>
+          <li><a href="https://www.facebook.com/groups/611113776312466">Dance North West</a></li>
+
+        </ul>
+        
+        <div class="heading-row">
+          <h3>Message</h3>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message">
+        <p>Hey folks, ever wanted to try west coast swing? We run classes and a social every Friday at Tib St Studio in the Northern Quarter. Beginners class from 7:45pm. £10 for the whole evening and there's a starter deal of £20 for 4 evenings. Get in touch if you have any questions 🙂</p>
+        <p>
+  Website: https://www.manchesterwestcoastswing.com<br/>
+  Instagram: https://www.instagram.com/manchesterwestcoastswing
+        </p>
+        </div>
+
+        <div class="heading-row">
+          <h3>Image</h3>
+          <button class="copy-image">Copy image</button>
+        </div>
+
+        <img src="./images/share-image-04.png" style="width: 100%" data-image />
+
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="cancelled">
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our Instagram Cancelled</h2>
+          <button class="copy-image">Copy image</button>
+        </div>
+        <div id="instagram-border">
+          <div id="instagram" class="flex-center" data-image>
+            <div class="my-6 w-full text-center">
+              <p class="my-2.5">
+                No classes or social on
+              </p>
+              <p class="my-2.5">
+                <b class="date-insta">- placeholder -</b>
+              </p>
+              <p class="mt-30"> We'll be back on  </p>
+              <p class="date-insta-next">- placeholder -</p>
+              <p class="mb-20"> with our regular evening </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our WhatsApp Cancelled</h2>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message">
+        <p>*Reminder*: there are *no classes or social this Friday* as enough of us are at <span id="event-this-friday">_Insert Event_</span>. We'll be back on *<span class="date-insta-next">-</span>* with our regular evening :)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="heading-row">
+          <h2>Our Facebook Cancelled</h2>
+          <button class="copy-image">Copy image</button>
+        </div>
+
+        <div id="facebook-cancelled" data-image>
+            <div class="my-6 w-full text-center">
+              <p class="my-2.5 text-[32px]">
+                No classes or social on <b class="date-insta">- placeholder -</b>
+              </p>
+              <p class="mt-20 text-2xl"> We'll be back on <b class="date-insta-next">- placeholder -</b></p>
+            </div>
         </div>
       </div>
     </div>
 
-    <div class="section standard">
-      <h2>Our Instagram Cancelled</h2>
-      <div id="instagram-border">
-        <div id="instagram" class="flex-center">
-          <div class="block">
-            <p class="my-1">
-              No classes or social on
-            </p>
-            <p class="my-1">
-              <b class="date-insta">- placeholder -</b>
-            </p>
-            <p class="mt-12"> We'll be back on  </p>
-            <p class="date-insta-next">- placeholder -</p>
-            <p class="mb-8"> with our regular evening </p>
-          </div>
+    <div class="tab-panel" data-tab-panel="monthly">
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our WhatsApp Upcoming Events</h2>
+          <button class="copy-text">Copy</button>
+        </div>
+        <p>Events in the region over the next 6 weeks. Post at the start of each month.</p>
+        <div class="message">
+          <p id="upcoming-events" style="white-space: pre-wrap"></p>
         </div>
       </div>
     </div>
-
-    <div class="section standard">
-      <h2>Our WhatsApp</h2>
-      <p>This <span id="date-whatsapp">- placeholder -</span>, we are at our regular venue Tib St Studio - 72 Tib Street, in the Northern Quarter - https://maps.app.goo.gl/LHkv5cFfCw9UjJWQ7 - use the buzzer labelled 'Tib St Studio' on the left hand side of the door and come up to the first floor!</p>
-
-      <p>Here’s what the evening will look like:</p>
-
-      <ul>
-          <li>7:05 - 7:45pm: Intermediate (Level 3)</li>
-          <li>7:50 - 8:30pm: Beginners (Level 1)</li>
-          <li>8:35 - 9:15pm: Improvers (Level 2)</li>
-          <li>9:15 - 11:00pm: Social dancing</li>
-      </ul>
-
-      <p>It is £10 for the evening and there is an introductory offer of £20 for four evenings. Beyond the starter offer you can pay £35 for four evenings. Looking forward to seeing everyone there :) Message an organiser or reply below if you have any questions :)</p>
-
-      <h3>Follow up messages:</h3>
-
-      <div id="whatsapp-reminders"></div>
-    </div>
-
-    <div class="section standard">
-      <h2>Our WhatsApp Cancelled</h2>
-
-      <p>*Reminder*: there are *no classes or social this Friday* as enough of us are at <span id="event-this-friday">_Insert Event_</span>. We'll be back on *<span class="date-insta-next">-</span>* with our regular evening :)</p>
-    </div>
-
-    <div class="section standard">
-      <h2>Our WhatsApp Upcoming Events</h2>
-
-      <p>Events in the region over the next 6 weeks. Post at the start of each month.</p>
-
-      <button id="copy-upcoming-events">Copy</button>
-
-      <p id="upcoming-events" style="white-space: pre-wrap"></p>
-    </div>
-
-    <div class="section standard">
-      <h2>Our Facebook Group</h2>
-      <div id="facebook-reminders"></div>
-
-      <p>This <b id="date-fb">- placeholder -</b>, we are at our regular venue Tib St Studio - 72 Tib Street, right in the heart of Manchester’s Northern Quarter.</p>
-
-      <p>Here’s what the evening will look like:</p>
-
-      <ul>
-          <li>7:05 - 7:45pm: Intermediate (Level 3)</li>
-          <li>7:50 - 8:30pm: Beginners (Level 1)</li>
-          <li>8:35 - 9:15pm: Improvers (Level 2)</li>
-          <li>9:15 - 11:00pm: Social dancing</li>
-      </ul>
-
-      <p>If you’re just starting out with West Coast Swing we’d recommend arriving at 7:45pm in time for the beginners class — it’s a great way to ease in.</p>
-
-      <p>If you're feeling confident with your fundamentals, you're very welcome to join us from 8:30pm for the improvers session.</p>
-
-      <p>If you're already dancing at a more experienced level and aren't quite sure which class would suit you best, feel free to send us a message so we can tell you more.</p>
-
-      <p>It is £10 for the evening and there is an introductory offer of £20 for four evenings. The evenings do not need to be consecutive.  Beyond the starter offer you can pay £35 for four evenings.</p> 
-
-      <p>And finally, this week’s video is</p>
-    </div>
-
-    <div class="section">
-      <h2>Our Facebook Cancelled</h2>
-
-      <p>Dev-tools screenshot to get the image with up to date text.</p>
-
-      <div id="facebook-cancelled">
-          <div class="block">
-            <p class="my-1 text-lg">
-              No classes or social on <b class="date-insta">- placeholder -</b>
-            </p>
-            <p class="mt-8 text-md"> We'll be back on <b class="date-insta-next">- placeholder -</b></p>
-          </div>
-      </div>
-    </div>
-
-    <div class="section standard">
-      <h2>Other Facebook Groups</h2>
-
-      <h3>Groups</h3>
-
-      <p>Try not to post too often. Every two weeks max, I think. We can hopefuly establish a rota at some point.</p>
-
-      <ul>
-        <li><a href="https://www.facebook.com/groups/THEDENMANCHESTER">Manchester Dance Scene</a></li>
-        <li><a href="https://www.facebook.com/groups/honeyblues">Honey Blues Dancing - Manchester</a> - Don't post in the week running up to their monthly event.</li>
-        <li><a href="https://www.facebook.com/groups/1568515683267123/">Manchester Dance CommUNITY</a></li>
-        <li><a href="https://www.facebook.com/groups/MUSDS">Manchester (University) Swing Dance Society</a></li>
-        <li><a href="https://www.facebook.com/groups/188152634617420/">Classes in Manchester</a></li>
-        <li><a href="https://www.facebook.com/groups/1572149136408300">MANCHESTER DANCERS - ALL GENRES</a></li>
-        <li><a href="https://www.facebook.com/groups/611113776312466">Dance North West</a></li>
-
-      </ul>
-      
-      <h3>Message</h3>
-
-      <p>Hey folks, ever wanted to try west coast swing? We run classes and a social every Friday at Tib St Studio in the Northern Quarter. Beginners class from 7:45pm. £10 for the whole evening and there's a starter deal of £20 for 4 evenings. Get in touch if you have any questions 🙂</p>
-      <p>
-Website: https://www.manchesterwestcoastswing.com<br/>
-Instagram: https://www.instagram.com/manchesterwestcoastswing
-      </p>
-
-      <h3>Image</h3>
-
-      <p>Right-click copy image</p>
-
-      <img src="./images/share-image-04.png" style="width: 100%" />
-
-    </div>
-
-
   </main>
 
   <script>
+    // Tabs: the URL hash (#weekly, #cancelled, #monthly) picks the visible
+    // panel, so tabs can be linked to and work with the back button.
+    function showTab() {
+      let tabs = [...document.querySelectorAll('[data-tab]')];
+      let name = location.hash.slice(1);
+      if (!tabs.some(tab => tab.dataset.tab === name)) {
+        name = tabs[0].dataset.tab;
+      }
+      for (let tab of tabs) {
+        if (tab.dataset.tab === name) {
+          tab.setAttribute('aria-current', 'page');
+        } else {
+          tab.removeAttribute('aria-current');
+        }
+      }
+      for (let panel of document.querySelectorAll('[data-tab-panel]')) {
+        panel.hidden = panel.dataset.tabPanel !== name;
+      }
+    }
+    showTab();
+    window.addEventListener('hashchange', showTab);
+
     // Events that mean we're not running our regular Friday evening
     const events = [
       { name: "Paris Switch Experience", date: "2026-11-13" },
@@ -454,10 +468,6 @@ Instagram: https://www.instagram.com/manchesterwestcoastswing
       let text = lines.join("\n").trim();
 
       document.getElementById('upcoming-events').textContent = text;
-      document.getElementById('copy-upcoming-events').addEventListener('click', event => {
-        navigator.clipboard.writeText(text);
-        event.target.textContent = "Copied";
-      });
     }
 
     // events.json is generated from events.yml by `just events`
@@ -471,6 +481,77 @@ Instagram: https://www.instagram.com/manchesterwestcoastswing
         document.getElementById('upcoming-events').textContent =
           `Couldn't load events.json (${error.message}). Run \`just events\` and view the page through \`just serve\`.`;
       });
+
+    // "Copy image" buttons: render the section's [data-image] element to a PNG.
+    // pixelRatio 1.5 turns the 720x1280 Instagram story into 1080x1920.
+    for (let button of document.querySelectorAll('.copy-image')) {
+      let label = button.textContent;
+      button.addEventListener('click', async () => {
+        let node = button.closest('.section').querySelector('[data-image]');
+        let render = node.tagName === 'IMG'
+          ? fetch(node.src).then(response => response.blob())
+          : htmlToImage.toBlob(node, { pixelRatio: 1.5 });
+        button.textContent = "Copying...";
+        try {
+          // Passing the promise keeps Safari happy that this is still the click
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': render })]);
+          button.textContent = "Copied";
+        } catch (error) {
+          // Clipboard images not allowed here: download the PNG instead
+          console.error(error);
+          let link = document.createElement('a');
+          link.href = URL.createObjectURL(await render);
+          link.download = `${node.id}.png`;
+          link.click();
+          button.textContent = "Downloaded instead";
+        }
+        setTimeout(() => button.textContent = label, 2000);
+      });
+    }
+
+    // "Copy" buttons: copy the .message that follows the button. Copies both
+    // plain text (for WhatsApp) and HTML (so Facebook keeps bold and lists).
+    function visibleBlocks(node) {
+      return [...node.children].filter(child => child.checkVisibility());
+    }
+
+    function toPlainText(node) {
+      return visibleBlocks(node)
+        .map(child => {
+          if (child.tagName === 'UL') {
+            return [...child.children].map(item => `- ${item.innerText.trim()}`).join('\n');
+          }
+          if (child.tagName === 'DIV') {
+            return toPlainText(child);
+          }
+          return child.innerText.trim();
+        })
+        .filter(text => text)
+        .join('\n\n');
+    }
+
+    for (let button of document.querySelectorAll('.copy-text')) {
+      button.addEventListener('click', async () => {
+        // The .message after the button's heading row (skipping any notes in between)
+        let message = button.parentElement.nextElementSibling;
+        while (message && !message.classList.contains('message')) {
+          message = message.nextElementSibling;
+        }
+        let text = toPlainText(message);
+        let html = visibleBlocks(message).map(child => child.outerHTML).join('\n');
+        try {
+          await navigator.clipboard.write([new ClipboardItem({
+            'text/plain': new Blob([text], { type: 'text/plain' }),
+            'text/html': new Blob([html], { type: 'text/html' }),
+          })]);
+        } catch (error) {
+          console.error(error);
+          await navigator.clipboard.writeText(text);
+        }
+        button.textContent = text ? "Copied" : "Nothing to copy";
+        setTimeout(() => button.textContent = "Copy", 2000);
+      });
+    }
   </script>
 
 </body>
