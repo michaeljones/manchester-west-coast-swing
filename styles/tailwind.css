@@ -56,6 +56,27 @@
 }
 
 @layer components {
+  /*
+   * Tabs: a row of links whose href is a URL hash (#name). A small script
+   * shows the matching [data-tab-panel] and marks the link aria-current.
+   */
+  .tabs {
+    @apply my-8 flex gap-1 border-b border-gray-300;
+
+    & a {
+      @apply -mb-px rounded-t-md border border-transparent px-4 py-2 font-medium text-gray-600 no-underline select-none;
+      @apply hover:bg-gray-50 hover:text-gray-900;
+    }
+
+    & a[aria-current="page"] {
+      @apply border-gray-300 border-b-white bg-white text-gray-900;
+    }
+  }
+
+  .tab-panel {
+    @apply flex flex-col items-center;
+  }
+
   /* A heading with its actions (e.g. copy buttons) pushed to the right. */
   .heading-row {
     @apply flex items-center justify-between gap-4;

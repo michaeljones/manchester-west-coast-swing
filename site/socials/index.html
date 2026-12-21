@@ -34,7 +34,7 @@
 
         align-items: center;
 
-        & > div.standard {
+        & .standard {
           width: 800px;
         }
       }
@@ -101,210 +101,242 @@
 <body>
 
   <main>
-    <div class="section standard">
-      <div class="heading-row">
-        <h2>Our Instagram</h2>
-        <button class="copy-image">Copy image</button>
+    <nav class="tabs standard">
+      <a href="#weekly" data-tab="weekly">Weekly running</a>
+      <a href="#cancelled" data-tab="cancelled">Weekly cancelled</a>
+      <a href="#monthly" data-tab="monthly">Monthly</a>
+    </nav>
+
+    <div class="tab-panel" data-tab-panel="weekly">
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our Instagram</h2>
+          <button class="copy-image">Copy image</button>
+        </div>
+        <div id="instagram-border">
+          <div id="instagram" data-image>
+            <div class="my-6 w-full text-center">
+              <p>
+                Join us on
+              </p>
+              <p>
+                <b id="date-insta">- placeholder -</b>
+              </p>
+              <p class="my-2.5">
+                for lessons and a social party.
+              </p>
+            </div>
+
+            <div class="my-6 w-full text-center">
+              <p>
+              📍Location<br> <b>Tib Street Studio</b><br> 72 Tib Street<br> Northern Quarter<br> Manchester, M4 1LG
+              </p>
+            </div>
+
+            <div class="my-6 w-full text-center">
+              <p>
+                7:05 - 7:45pm - Intermediate<br/>
+                7:50 - 8:30pm - Beginners<br/>
+                8:35 - 9:15pm - Improvers<br/>
+                9:15 - 11:00pm - Social dancing!<br/>
+              </p>
+            </div>
+
+            <div class="my-6 w-full text-center">
+              <p>
+                Come at 7:45pm for beginner's if you're new!<br/><br/>
+                See you soon!
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="instagram-border">
-        <div id="instagram" data-image>
-          <div class="my-6 w-full text-center">
-            <p>
-              Join us on
-            </p>
-            <p>
-              <b id="date-insta">- placeholder -</b>
-            </p>
-            <p class="my-2.5">
-              for lessons and a social party.
-            </p>
-          </div>
 
-          <div class="my-6 w-full text-center">
-            <p>
-            📍Location<br> <b>Tib Street Studio</b><br> 72 Tib Street<br> Northern Quarter<br> Manchester, M4 1LG
-            </p>
-          </div>
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our WhatsApp</h2>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message">
+        <p>This <span id="date-whatsapp">- placeholder -</span>, we are at our regular venue Tib St Studio - 72 Tib Street, in the Northern Quarter - https://maps.app.goo.gl/LHkv5cFfCw9UjJWQ7 - use the buzzer labelled 'Tib St Studio' on the left hand side of the door and come up to the first floor!</p>
 
-          <div class="my-6 w-full text-center">
-            <p>
-              7:05 - 7:45pm - Intermediate<br/>
-              7:50 - 8:30pm - Beginners<br/>
-              8:35 - 9:15pm - Improvers<br/>
-              9:15 - 11:00pm - Social dancing!<br/>
-            </p>
-          </div>
+        <p>Here’s what the evening will look like:</p>
 
-          <div class="my-6 w-full text-center">
-            <p>
-              Come at 7:45pm for beginner's if you're new!<br/><br/>
-              See you soon!
-            </p>
+        <ul>
+            <li>7:05 - 7:45pm: Intermediate (Level 3)</li>
+            <li>7:50 - 8:30pm: Beginners (Level 1)</li>
+            <li>8:35 - 9:15pm: Improvers (Level 2)</li>
+            <li>9:15 - 11:00pm: Social dancing</li>
+        </ul>
+
+        <p>It is £10 for the evening and there is an introductory offer of £20 for four evenings. Beyond the starter offer you can pay £35 for four evenings. Looking forward to seeing everyone there :) Message an organiser or reply below if you have any questions :)</p>
+        </div>
+
+        <div class="heading-row">
+          <h3>Follow up messages:</h3>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message" id="whatsapp-reminders"></div>
+      </div>
+
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our Facebook Group</h2>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message">
+        <div id="facebook-reminders"></div>
+
+        <p>This <b id="date-fb">- placeholder -</b>, we are at our regular venue Tib St Studio - 72 Tib Street, right in the heart of Manchester’s Northern Quarter.</p>
+
+        <p>Here’s what the evening will look like:</p>
+
+        <ul>
+            <li>7:05 - 7:45pm: Intermediate (Level 3)</li>
+            <li>7:50 - 8:30pm: Beginners (Level 1)</li>
+            <li>8:35 - 9:15pm: Improvers (Level 2)</li>
+            <li>9:15 - 11:00pm: Social dancing</li>
+        </ul>
+
+        <p>If you’re just starting out with West Coast Swing we’d recommend arriving at 7:45pm in time for the beginners class — it’s a great way to ease in.</p>
+
+        <p>If you're feeling confident with your fundamentals, you're very welcome to join us from 8:30pm for the improvers session.</p>
+
+        <p>If you're already dancing at a more experienced level and aren't quite sure which class would suit you best, feel free to send us a message so we can tell you more.</p>
+
+        <p>It is £10 for the evening and there is an introductory offer of £20 for four evenings. The evenings do not need to be consecutive.  Beyond the starter offer you can pay £35 for four evenings.</p> 
+
+        <p>And finally, this week’s video is</p>
+        </div>
+      </div>
+
+      <div class="section standard">
+        <h2>Other Facebook Groups</h2>
+
+        <h3>Groups</h3>
+
+        <p>Try not to post too often. Every two weeks max, I think. We can hopefuly establish a rota at some point.</p>
+
+        <ul>
+          <li><a href="https://www.facebook.com/groups/THEDENMANCHESTER">Manchester Dance Scene</a></li>
+          <li><a href="https://www.facebook.com/groups/honeyblues">Honey Blues Dancing - Manchester</a> - Don't post in the week running up to their monthly event.</li>
+          <li><a href="https://www.facebook.com/groups/1568515683267123/">Manchester Dance CommUNITY</a></li>
+          <li><a href="https://www.facebook.com/groups/MUSDS">Manchester (University) Swing Dance Society</a></li>
+          <li><a href="https://www.facebook.com/groups/188152634617420/">Classes in Manchester</a></li>
+          <li><a href="https://www.facebook.com/groups/1572149136408300">MANCHESTER DANCERS - ALL GENRES</a></li>
+          <li><a href="https://www.facebook.com/groups/611113776312466">Dance North West</a></li>
+
+        </ul>
+        
+        <div class="heading-row">
+          <h3>Message</h3>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message">
+        <p>Hey folks, ever wanted to try west coast swing? We run classes and a social every Friday at Tib St Studio in the Northern Quarter. Beginners class from 7:45pm. £10 for the whole evening and there's a starter deal of £20 for 4 evenings. Get in touch if you have any questions 🙂</p>
+        <p>
+  Website: https://www.manchesterwestcoastswing.com<br/>
+  Instagram: https://www.instagram.com/manchesterwestcoastswing
+        </p>
+        </div>
+
+        <div class="heading-row">
+          <h3>Image</h3>
+          <button class="copy-image">Copy image</button>
+        </div>
+
+        <img src="./images/share-image-04.png" style="width: 100%" data-image />
+
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="cancelled">
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our Instagram Cancelled</h2>
+          <button class="copy-image">Copy image</button>
+        </div>
+        <div id="instagram-border">
+          <div id="instagram" class="flex-center" data-image>
+            <div class="my-6 w-full text-center">
+              <p class="my-2.5">
+                No classes or social on
+              </p>
+              <p class="my-2.5">
+                <b class="date-insta">- placeholder -</b>
+              </p>
+              <p class="mt-30"> We'll be back on  </p>
+              <p class="date-insta-next">- placeholder -</p>
+              <p class="mb-20"> with our regular evening </p>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our WhatsApp Cancelled</h2>
+          <button class="copy-text">Copy</button>
+        </div>
+        <div class="message">
+        <p>*Reminder*: there are *no classes or social this Friday* as enough of us are at <span id="event-this-friday">_Insert Event_</span>. We'll be back on *<span class="date-insta-next">-</span>* with our regular evening :)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="heading-row">
+          <h2>Our Facebook Cancelled</h2>
+          <button class="copy-image">Copy image</button>
+        </div>
+
+        <div id="facebook-cancelled" data-image>
+            <div class="my-6 w-full text-center">
+              <p class="my-2.5 text-[32px]">
+                No classes or social on <b class="date-insta">- placeholder -</b>
+              </p>
+              <p class="mt-20 text-2xl"> We'll be back on <b class="date-insta-next">- placeholder -</b></p>
+            </div>
         </div>
       </div>
     </div>
 
-    <div class="section standard">
-      <div class="heading-row">
-        <h2>Our Instagram Cancelled</h2>
-        <button class="copy-image">Copy image</button>
-      </div>
-      <div id="instagram-border">
-        <div id="instagram" class="flex-center" data-image>
-          <div class="my-6 w-full text-center">
-            <p class="my-2.5">
-              No classes or social on
-            </p>
-            <p class="my-2.5">
-              <b class="date-insta">- placeholder -</b>
-            </p>
-            <p class="mt-30"> We'll be back on  </p>
-            <p class="date-insta-next">- placeholder -</p>
-            <p class="mb-20"> with our regular evening </p>
-          </div>
+    <div class="tab-panel" data-tab-panel="monthly">
+      <div class="section standard">
+        <div class="heading-row">
+          <h2>Our WhatsApp Upcoming Events</h2>
+          <button class="copy-text">Copy</button>
+        </div>
+        <p>Events in the region over the next 6 weeks. Post at the start of each month.</p>
+        <div class="message">
+          <p id="upcoming-events" style="white-space: pre-wrap"></p>
         </div>
       </div>
     </div>
-
-    <div class="section standard">
-      <div class="heading-row">
-        <h2>Our WhatsApp</h2>
-        <button class="copy-text">Copy</button>
-      </div>
-      <div class="message">
-      <p>This <span id="date-whatsapp">- placeholder -</span>, we are at our regular venue Tib St Studio - 72 Tib Street, in the Northern Quarter - https://maps.app.goo.gl/LHkv5cFfCw9UjJWQ7 - use the buzzer labelled 'Tib St Studio' on the left hand side of the door and come up to the first floor!</p>
-
-      <p>Here’s what the evening will look like:</p>
-
-      <ul>
-          <li>7:05 - 7:45pm: Intermediate (Level 3)</li>
-          <li>7:50 - 8:30pm: Beginners (Level 1)</li>
-          <li>8:35 - 9:15pm: Improvers (Level 2)</li>
-          <li>9:15 - 11:00pm: Social dancing</li>
-      </ul>
-
-      <p>It is £10 for the evening and there is an introductory offer of £20 for four evenings. Beyond the starter offer you can pay £35 for four evenings. Looking forward to seeing everyone there :) Message an organiser or reply below if you have any questions :)</p>
-      </div>
-
-      <div class="heading-row">
-        <h3>Follow up messages:</h3>
-        <button class="copy-text">Copy</button>
-      </div>
-      <div class="message" id="whatsapp-reminders"></div>
-    </div>
-
-    <div class="section standard">
-      <div class="heading-row">
-        <h2>Our WhatsApp Cancelled</h2>
-        <button class="copy-text">Copy</button>
-      </div>
-      <div class="message">
-      <p>*Reminder*: there are *no classes or social this Friday* as enough of us are at <span id="event-this-friday">_Insert Event_</span>. We'll be back on *<span class="date-insta-next">-</span>* with our regular evening :)</p>
-      </div>
-    </div>
-
-    <div class="section standard">
-      <div class="heading-row">
-        <h2>Our WhatsApp Upcoming Events</h2>
-        <button class="copy-text">Copy</button>
-      </div>
-      <p>Events in the region over the next 6 weeks. Post at the start of each month.</p>
-      <div class="message">
-        <p id="upcoming-events" style="white-space: pre-wrap"></p>
-      </div>
-    </div>
-
-    <div class="section standard">
-      <div class="heading-row">
-        <h2>Our Facebook Group</h2>
-        <button class="copy-text">Copy</button>
-      </div>
-      <div class="message">
-      <div id="facebook-reminders"></div>
-
-      <p>This <b id="date-fb">- placeholder -</b>, we are at our regular venue Tib St Studio - 72 Tib Street, right in the heart of Manchester’s Northern Quarter.</p>
-
-      <p>Here’s what the evening will look like:</p>
-
-      <ul>
-          <li>7:05 - 7:45pm: Intermediate (Level 3)</li>
-          <li>7:50 - 8:30pm: Beginners (Level 1)</li>
-          <li>8:35 - 9:15pm: Improvers (Level 2)</li>
-          <li>9:15 - 11:00pm: Social dancing</li>
-      </ul>
-
-      <p>If you’re just starting out with West Coast Swing we’d recommend arriving at 7:45pm in time for the beginners class — it’s a great way to ease in.</p>
-
-      <p>If you're feeling confident with your fundamentals, you're very welcome to join us from 8:30pm for the improvers session.</p>
-
-      <p>If you're already dancing at a more experienced level and aren't quite sure which class would suit you best, feel free to send us a message so we can tell you more.</p>
-
-      <p>It is £10 for the evening and there is an introductory offer of £20 for four evenings. The evenings do not need to be consecutive.  Beyond the starter offer you can pay £35 for four evenings.</p> 
-
-      <p>And finally, this week’s video is</p>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="heading-row">
-        <h2>Our Facebook Cancelled</h2>
-        <button class="copy-image">Copy image</button>
-      </div>
-
-      <div id="facebook-cancelled" data-image>
-          <div class="my-6 w-full text-center">
-            <p class="my-2.5 text-[32px]">
-              No classes or social on <b class="date-insta">- placeholder -</b>
-            </p>
-            <p class="mt-20 text-2xl"> We'll be back on <b class="date-insta-next">- placeholder -</b></p>
-          </div>
-      </div>
-    </div>
-
-    <div class="section standard">
-      <h2>Other Facebook Groups</h2>
-
-      <h3>Groups</h3>
-
-      <p>Try not to post too often. Every two weeks max, I think. We can hopefuly establish a rota at some point.</p>
-
-      <ul>
-        <li><a href="https://www.facebook.com/groups/THEDENMANCHESTER">Manchester Dance Scene</a></li>
-        <li><a href="https://www.facebook.com/groups/honeyblues">Honey Blues Dancing - Manchester</a> - Don't post in the week running up to their monthly event.</li>
-        <li><a href="https://www.facebook.com/groups/1568515683267123/">Manchester Dance CommUNITY</a></li>
-        <li><a href="https://www.facebook.com/groups/MUSDS">Manchester (University) Swing Dance Society</a></li>
-        <li><a href="https://www.facebook.com/groups/188152634617420/">Classes in Manchester</a></li>
-        <li><a href="https://www.facebook.com/groups/1572149136408300">MANCHESTER DANCERS - ALL GENRES</a></li>
-        <li><a href="https://www.facebook.com/groups/611113776312466">Dance North West</a></li>
-
-      </ul>
-      
-      <div class="heading-row">
-        <h3>Message</h3>
-        <button class="copy-text">Copy</button>
-      </div>
-      <div class="message">
-      <p>Hey folks, ever wanted to try west coast swing? We run classes and a social every Friday at Tib St Studio in the Northern Quarter. Beginners class from 7:45pm. £10 for the whole evening and there's a starter deal of £20 for 4 evenings. Get in touch if you have any questions 🙂</p>
-      <p>
-Website: https://www.manchesterwestcoastswing.com<br/>
-Instagram: https://www.instagram.com/manchesterwestcoastswing
-      </p>
-      </div>
-
-      <div class="heading-row">
-        <h3>Image</h3>
-        <button class="copy-image">Copy image</button>
-      </div>
-
-      <img src="./images/share-image-04.png" style="width: 100%" data-image />
-
-    </div>
-
-
   </main>
 
   <script>
+    // Tabs: the URL hash (#weekly, #cancelled, #monthly) picks the visible
+    // panel, so tabs can be linked to and work with the back button.
+    function showTab() {
+      let tabs = [...document.querySelectorAll('[data-tab]')];
+      let name = location.hash.slice(1);
+      if (!tabs.some(tab => tab.dataset.tab === name)) {
+        name = tabs[0].dataset.tab;
+      }
+      for (let tab of tabs) {
+        if (tab.dataset.tab === name) {
+          tab.setAttribute('aria-current', 'page');
+        } else {
+          tab.removeAttribute('aria-current');
+        }
+      }
+      for (let panel of document.querySelectorAll('[data-tab-panel]')) {
+        panel.hidden = panel.dataset.tabPanel !== name;
+      }
+    }
+    showTab();
+    window.addEventListener('hashchange', showTab);
+
     // Events that mean we're not running our regular Friday evening
     const events = [
       { name: "Paris Switch Experience", date: "2026-11-13" },
